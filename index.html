@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9d68b">
-  <title>mello 家居选物 | 家具、灯具与日用好物</title>
+  <title>mello｜家具・照明・暮らしの雑貨</title>
+  <meta name="description" content="暮らしに、彩りを。mello は家具や照明、食器、インテリア雑貨をお部屋のコーディネートから探せる、ポートフォリオ用のデモサイトです。実際の購入はできません。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="mello｜家具・照明・暮らしの雑貨">
+  <meta property="og:description" content="暮らしに、彩りを。お部屋の写真から家具や雑貨を探せる、インテリアショップのデモサイトです。">
+  <meta property="og:url" content="https://luolifan-chuo.github.io/mello-home/">
+  <meta property="og:image" content="https://luolifan-chuo.github.io/mello-home/assets/room.webp">
+  <meta property="og:image:alt" content="日差しが入るリビングに置いた青いソファとオレンジのランプ">
+  <link rel="canonical" href="https://luolifan-chuo.github.io/mello-home/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%231646dc' stroke-width='3' d='M12 1v22M1 12h22M4 4l16 16M4 20L20 4'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/room.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="shop.js"></script>
@@ -30,59 +40,60 @@
  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </svg>
 <header id="header">
- <button class="mobile iconbtn" data-action="menu" aria-label="打开导航"><svg class="icon"><use href="#menu"/></svg></button>
- <a href="#home" class="brand" aria-label="mello 首页"><svg><use href="#logo"/></svg></a>
- <nav aria-label="主导航">
-  <a class="here" href="#home">首页</a>
+ <button class="mobile iconbtn" data-action="menu" aria-label="メニューを開く"><svg class="icon"><use href="#menu"/></svg></button>
+ <a href="#home" class="brand" aria-label="mello トップページ"><svg><use href="#logo"/></svg></a>
+ <nav aria-label="メインメニュー">
+  <a class="here" href="#home">ホーム</a>
   <div class="dropdown">
-   <button aria-expanded="false" aria-controls="categories" data-action="categories">全部商品<svg class="icon"><use href="#down"/></svg></button>
+   <button aria-expanded="false" aria-controls="categories" data-action="categories">商品一覧<svg class="icon"><use href="#down"/></svg></button>
    <div id="categories" hidden></div>
   </div>
-  <button data-action="new">新品上架</button>
-  <a href="#ideas">空间灵感</a>
-  <button data-action="about">关于我们</button>
+  <button data-action="new">新着商品</button>
+  <a href="#ideas">コーディネート</a>
+  <button data-action="about">melloについて</button>
  </nav>
  <div class="tools">
-  <button class="iconbtn" aria-label="搜索商品" data-action="search"><svg class="icon"><use href="#search"/></svg></button>
-  <button class="iconbtn" aria-label="我的收藏" data-action="saved"><svg class="icon"><use href="#heart"/></svg></button>
-  <button class="iconbtn" aria-label="购物袋" data-action="cart"><svg class="icon"><use href="#bag"/></svg><span id="count">0</span></button>
+  <button class="iconbtn" aria-label="商品を検索" data-action="search"><svg class="icon"><use href="#search"/></svg></button>
+  <button class="iconbtn" aria-label="お気に入り" data-action="saved"><svg class="icon"><use href="#heart"/></svg></button>
+  <button class="iconbtn" aria-label="カート" data-action="cart"><svg class="icon"><use href="#bag"/></svg><span id="count">0</span></button>
  </div>
 </header>
 <main>
- <section id="home" class="hero" aria-label="本季精选" aria-roledescription="轮播图">
+ <section id="home" class="hero" aria-label="季節のおすすめ" aria-roledescription="カルーセル">
   <div id="scene"></div>
   <div class="copy" aria-live="polite">
    <h1 id="title"></h1>
    <p id="intro"></p>
-   <button class="primary" data-action="collection">探索系列<svg class="icon"><use href="#right"/></svg></button>
+   <button class="primary" data-action="collection">この部屋を見る<svg class="icon"><use href="#right"/></svg></button>
   </div>
   <div class="slider">
-   <button class="circle" aria-label="上一张" data-action="prev"><svg class="icon flip"><use href="#right"/></svg></button>
-   <button class="circle" aria-label="下一张" data-action="next"><svg class="icon"><use href="#right"/></svg></button>
+   <button class="circle" aria-label="前のシーン" data-action="prev"><svg class="icon flip"><use href="#right"/></svg></button>
+   <button class="circle" aria-label="次のシーン" data-action="next"><svg class="icon"><use href="#right"/></svg></button>
    <span id="current">01</span><span class="line"><i></i></span><span>03</span>
   </div>
  </section>
+ <p class="demo">ポートフォリオ用のデモサイトです。<span>実際の購入はできません。</span></p>
  <section id="goods" class="section">
   <div class="section-head">
-   <h2 id="goods-title">人气好物</h2>
-   <div id="filters" role="group" aria-label="按类别浏览"></div>
-   <button class="link" id="browse" data-action="all">查看全部<svg class="icon"><use href="#right"/></svg></button>
+   <h2 id="goods-title">人気のアイテム</h2>
+   <div id="filters" role="group" aria-label="カテゴリーで絞り込む"></div>
+   <button class="link" id="browse" data-action="all">すべて見る<svg class="icon"><use href="#right"/></svg></button>
   </div>
   <div class="grid" id="catalog"></div>
  </section>
  <section id="ideas" class="section">
-  <div class="section-head"><h2>空间灵感</h2></div>
+  <div class="section-head"><h2>お部屋のコーディネート</h2></div>
   <div class="stories">
-   <button data-action="story" data-id="1"><span class="story-img"><img src="assets/breakfast.webp" alt="阳光下的早餐桌" loading="lazy"></span><span class="story-title">晨光里的早餐桌<svg class="icon"><use href="#right"/></svg></span></button>
-   <button data-action="story" data-id="2"><span class="story-img"><img src="assets/reading.webp" alt="绿椅和纸灯围成阅读角" loading="lazy"></span><span class="story-title">窗边的阅读角<svg class="icon"><use href="#right"/></svg></span></button>
+   <button data-action="story" data-id="1"><span class="story-img"><img src="assets/breakfast.webp" alt="日差しの中に並ぶ青いマグカップとガラスの器" loading="lazy"></span><span class="story-title">朝の光が差し込む食卓<svg class="icon"><use href="#right"/></svg></span></button>
+   <button data-action="story" data-id="2"><span class="story-img"><img src="assets/reading.webp" alt="窓辺に置いた緑のチェアと和紙のランプ" loading="lazy"></span><span class="story-title">窓辺の読書スペース<svg class="icon"><use href="#right"/></svg></span></button>
   </div>
  </section>
 </main>
 <footer>
- <a class="brand" href="#home" aria-label="mello 回到首页"><svg><use href="#logo"/></svg></a>
- <div><button data-action="about">关于我们</button><button data-action="shipping">配送与退换</button><button data-action="care">养护指南</button></div>
- <a class="link" href="#home">回到顶部<svg class="icon up"><use href="#right"/></svg></a>
- <small>© 2026 mello 家居选物</small>
+ <a class="brand" href="#home" aria-label="mello トップに戻る"><svg><use href="#logo"/></svg></a>
+ <div><button data-action="about">melloについて</button><button data-action="shipping">配送・返品・交換</button><button data-action="care">お手入れ方法</button></div>
+ <a class="link" href="#home">トップに戻る<svg class="icon up"><use href="#right"/></svg></a>
+ <small>© 2026 mello　ポートフォリオ用デモサイト</small>
 </footer>
 <dialog aria-labelledby="paneltitle" id="drawer"></dialog>
 <div id="notice" role="status"></div>
