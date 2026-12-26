@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9d68b">
+  <title>mello 家居选物 | 家具、灯具与日用好物</title>
+  <link rel="preload" href="assets/room.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="shop.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="logo" viewBox="0 0 165 47" fill="currentColor">
+  <path d="M1 45V13h10v4c3-4 6-5 10-5 4.6 0 7.9 2.1 9.5 5.5 2.5-3.7 6-5.5 11.1-5.5C49 12 53 16.7 53 25v20H42V26c0-3.1-1.6-4.9-4.5-4.9S32.5 23 32.5 27v18H22V26c0-3.1-1.6-4.9-4.5-4.9S12 23 12 27v18Z"/>
+  <path fill-rule="evenodd" d="M89 32H66c.8 4 3.4 6 7 6 3 0 5-1.2 6-3h10c-2 7.1-8.4 11-16.6 11C62 46 55 39 55 29s7-17 17.4-17C83 12 90.3 19 89 32Zm-23-6.3h12.5c-.4-3.4-2.7-5.7-6.2-5.7-3.2 0-5.8 1.9-6.3 5.7Z"/>
+  <path d="M92 2h10.6v43H92zm14.2 0h10.6v43h-10.6Z"/>
+  <path fill-rule="evenodd" d="M154.5 29a17.6 17 0 1 1-35.2 0 17.6 17 0 1 1 35.2 0Zm-10.6 0c0-4.7-2.8-7.9-7-7.9s-7 3.2-7 7.9 2.8 7.9 7 7.9 7-3.2 7-7.9Z"/>
+  <path stroke="var(--blue)" stroke-width="4.4" d="M155 0v19m-9.5-9.5h19m-16-6.6 13.2 13.2m0-13.2-13.2 13.2"/>
+ </symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 5.8a5.4 5.4 0 0 0-7.7 0l-1 1-1-1a5.45 5.45 0 0 0-7.7 7.7l8.7 8 8.7-8a5.4 5.4 0 0 0 0-7.7Z"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5.1 5.1"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7.5h16l1 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header id="header">
+ <button class="mobile iconbtn" data-action="menu" aria-label="打开导航"><svg class="icon"><use href="#menu"/></svg></button>
+ <a href="#home" class="brand" aria-label="mello 首页"><svg><use href="#logo"/></svg></a>
+ <nav aria-label="主导航">
+  <a class="here" href="#home">首页</a>
+  <div class="dropdown">
+   <button aria-expanded="false" aria-controls="categories" data-action="categories">全部商品<svg class="icon"><use href="#down"/></svg></button>
+   <div id="categories" hidden></div>
+  </div>
+  <button data-action="new">新品上架</button>
+  <a href="#ideas">空间灵感</a>
+  <button data-action="about">关于我们</button>
+ </nav>
+ <div class="tools">
+  <button class="iconbtn" aria-label="搜索商品" data-action="search"><svg class="icon"><use href="#search"/></svg></button>
+  <button class="iconbtn" aria-label="我的收藏" data-action="saved"><svg class="icon"><use href="#heart"/></svg></button>
+  <button class="iconbtn" aria-label="购物袋" data-action="cart"><svg class="icon"><use href="#bag"/></svg><span id="count">0</span></button>
+ </div>
+</header>
+<main>
+ <section id="home" class="hero" aria-label="本季精选" aria-roledescription="轮播图">
+  <div id="scene"></div>
+  <div class="copy" aria-live="polite">
+   <h1 id="title"></h1>
+   <p id="intro"></p>
+   <button class="primary" data-action="collection">探索系列<svg class="icon"><use href="#right"/></svg></button>
+  </div>
+  <div class="slider">
+   <button class="circle" aria-label="上一张" data-action="prev"><svg class="icon flip"><use href="#right"/></svg></button>
+   <button class="circle" aria-label="下一张" data-action="next"><svg class="icon"><use href="#right"/></svg></button>
+   <span id="current">01</span><span class="line"><i></i></span><span>03</span>
+  </div>
+ </section>
+ <section id="goods" class="section">
+  <div class="section-head">
+   <h2 id="goods-title">人气好物</h2>
+   <div id="filters" role="group" aria-label="按类别浏览"></div>
+   <button class="link" id="browse" data-action="all">查看全部<svg class="icon"><use href="#right"/></svg></button>
+  </div>
+  <div class="grid" id="catalog"></div>
+ </section>
+ <section id="ideas" class="section">
+  <div class="section-head"><h2>空间灵感</h2></div>
+  <div class="stories">
+   <button data-action="story" data-id="1"><span class="story-img"><img src="assets/breakfast.webp" alt="阳光下的早餐桌" loading="lazy"></span><span class="story-title">晨光里的早餐桌<svg class="icon"><use href="#right"/></svg></span></button>
+   <button data-action="story" data-id="2"><span class="story-img"><img src="assets/reading.webp" alt="绿椅和纸灯围成阅读角" loading="lazy"></span><span class="story-title">窗边的阅读角<svg class="icon"><use href="#right"/></svg></span></button>
+  </div>
+ </section>
+</main>
+<footer>
+ <a class="brand" href="#home" aria-label="mello 回到首页"><svg><use href="#logo"/></svg></a>
+ <div><button data-action="about">关于我们</button><button data-action="shipping">配送与退换</button><button data-action="care">养护指南</button></div>
+ <a class="link" href="#home">回到顶部<svg class="icon up"><use href="#right"/></svg></a>
+ <small>© 2026 mello 家居选物</small>
+</footer>
+<dialog aria-labelledby="paneltitle" id="drawer"></dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
